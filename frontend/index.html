@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Upload Foto</title>
+</head>
+
+<body>
+
+<h1>Upload Foto Mahasiswa</h1>
+
+<form id="formUpload">
+
+Nama : <input type="text"><br><br>
+Absen : <input type="text"><br><br>
+
+Foto : <input type="file" id="foto"><br>
+<span id="namaFile">Belum ada file dipilih</span><br><br>
+
+<img id="preview" width="200"><br><br>
+
+<button type="submit">Upload</button>
+
+</form>
+
+<script>
+
+let inputFile = document.getElementById("foto")
+
+inputFile.addEventListener("change", function(){
+
+let file = this.files[0]
+
+if(file){
+
+document.getElementById("namaFile").textContent = "File dipilih : " + file.name
+
+let reader = new FileReader()
+
+reader.onload = function(e){
+document.getElementById("preview").src = e.target.result
+}
+
+reader.readAsDataURL(file)
+
+}
+
+})
+
+document.getElementById("formUpload").addEventListener("submit", async function(e){
+
+e.preventDefault()
+
+let file = inputFile.files[0]
+
+let formData = new FormData()
+
+formData.append("foto", file)
+
+let res = await fetch("http://192.168.2.106:8080/upload",{
+method:"POST",
+body:formData
+})
+
+let text = await res.text()
+
+alert(text)
+
+})
+
+</script>
+
+</body>
+</html>
